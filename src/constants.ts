@@ -1,4 +1,8 @@
 export const INSTAGRAM_URL = "https://www.instagram.com/izabeldevecchi/";
+export const FACEBOOK_URL = "https://facebook.com/izabel.devecchi";
+export const TIKTOK_URL = "https://tiktok.com/@izabel.devecchi";
+export const YOUTUBE_URL =
+  "https://youtube.com/channel/UCasRPIF2PQtUI0jlo0_MDuA";
 export const CONTACT_EMAIL = "contato@SUBSTITUIR-EMAIL.com";
 
 export const SITE_NAME = "Histórias para a Vida";
