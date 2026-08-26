@@ -3,8 +3,8 @@ import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import logo from "../assets/logo.png";
-import { INSTAGRAM_URL, NAV_ITEMS, SITE_NAME } from "../constants";
-import { InstagramIcon } from "./InstagramIcon";
+import { NAV_ITEMS, SITE_NAME } from "../constants";
+import { SOCIAL_LINKS } from "../data/socialLinks";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -46,16 +46,21 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 justify-self-end">
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-coral-50 text-brand-coral-600 transition-all duration-200 hover:scale-110 hover:bg-brand-coral-100"
-          >
-            <InstagramIcon className="h-5 w-5" />
-          </a>
+        <div className="flex items-center gap-1 justify-self-end">
+          <div className="hidden items-center gap-1 md:flex">
+            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-soft transition-all duration-200 hover:scale-110 hover:bg-brand-coral-50 hover:text-brand-coral-600"
+              >
+                <Icon className="h-5 w-5" />
+              </a>
+            ))}
+          </div>
 
           <button
             type="button"
@@ -93,6 +98,20 @@ export function Header() {
                 >
                   {item.label}
                 </NavLink>
+              ))}
+            </div>
+            <div className="flex items-center gap-2 border-t border-line/60 px-6 py-4">
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-coral-50 text-brand-coral-600 transition-colors duration-200 hover:bg-brand-coral-100"
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
               ))}
             </div>
           </motion.nav>

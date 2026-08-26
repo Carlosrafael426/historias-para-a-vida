@@ -1,26 +1,8 @@
 import { Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
-import {
-  CONTACT_EMAIL,
-  FACEBOOK_URL,
-  INSTAGRAM_URL,
-  NAV_ITEMS,
-  SITE_NAME,
-  TIKTOK_URL,
-  YOUTUBE_URL,
-} from "../constants";
-import { FacebookIcon } from "./FacebookIcon";
-import { InstagramIcon } from "./InstagramIcon";
-import { TikTokIcon } from "./TikTokIcon";
-import { YoutubeIcon } from "./YoutubeIcon";
-
-const SOCIAL_LINKS = [
-  { label: "Instagram", href: INSTAGRAM_URL, Icon: InstagramIcon },
-  { label: "TikTok", href: TIKTOK_URL, Icon: TikTokIcon },
-  { label: "Facebook", href: FACEBOOK_URL, Icon: FacebookIcon },
-  { label: "YouTube", href: YOUTUBE_URL, Icon: YoutubeIcon },
-];
+import { CONTACT_EMAIL, NAV_ITEMS, SITE_NAME } from "../constants";
+import { SOCIAL_LINKS } from "../data/socialLinks";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -45,20 +27,6 @@ export function Footer() {
               Histórias que ensinam, emocionam e aproximam famílias através
               da leitura.
             </p>
-            <div className="mt-4 flex items-center gap-3">
-              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-soft shadow-soft-sm transition-colors duration-200 hover:text-brand-coral-600"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -94,20 +62,22 @@ export function Footer() {
                 {CONTACT_EMAIL}
               </a>
             </li>
-            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-              <li key={label} className="flex items-center gap-2">
-                <Icon className="h-4 w-4 shrink-0 text-brand-blue-500" />
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-brand-coral-600"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
           </ul>
+
+          <div className="mt-4 flex items-center gap-3">
+            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-soft shadow-soft-sm transition-colors duration-200 hover:text-brand-coral-600"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
