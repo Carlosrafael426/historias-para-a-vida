@@ -1,6 +1,5 @@
 import { Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import logo from "../assets/logo.png";
 import {
   CONTACT_EMAIL,
   INSTAGRAM_URL,
@@ -17,18 +16,9 @@ export function Footer() {
       <div className="h-1.5 bg-gradient-to-r from-accent-teal via-accent-purple via-50% to-brand-coral-400" />
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-3">
-            <img
-              src={logo}
-              alt={SITE_NAME}
-              width={560}
-              height={305}
-              className="h-10 w-auto"
-            />
-            <span className="font-display text-xl font-bold text-brand-blue-600">
-              {SITE_NAME}
-            </span>
-          </div>
+          <span className="font-display text-xl font-bold text-brand-blue-600">
+            {SITE_NAME}
+          </span>
           <p className="mt-3 max-w-xs text-sm text-ink-soft">
             Histórias que ensinam, emocionam e aproximam famílias através da
             leitura.
@@ -37,7 +27,7 @@ export function Footer() {
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-coral-50 px-4 py-3 text-sm font-semibold text-brand-coral-600 transition-colors hover:bg-brand-coral-100"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-brand-coral-600"
           >
             <InstagramIcon />
             @izabeldevecchi
