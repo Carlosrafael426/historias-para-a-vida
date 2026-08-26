@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react";
 import { Link } from "react-router-dom";
+import logo from "../assets/logo.png";
 import {
   CONTACT_EMAIL,
   INSTAGRAM_URL,
@@ -16,9 +17,13 @@ export function Footer() {
       <div className="h-1.5 bg-gradient-to-r from-accent-teal via-accent-purple via-50% to-brand-coral-400" />
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
-          <span className="font-display text-xl font-bold text-brand-blue-600">
-            {SITE_NAME}
-          </span>
+          <img
+            src={logo}
+            alt={SITE_NAME}
+            width={560}
+            height={305}
+            className="h-12 w-auto"
+          />
           <p className="mt-3 max-w-xs text-sm text-ink-soft">
             Histórias que ensinam, emocionam e aproximam famílias através da
             leitura.
