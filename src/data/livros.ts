@@ -4,6 +4,7 @@ import zecaTatuToca from "../assets/zeca_tatu/zeca_tatu_9.jpeg";
 import capaLilica from "../assets/lilica/lilica_1.jpeg";
 import lilicaTriste from "../assets/lilica/lilica_3.jpeg";
 import lilicaFeliz from "../assets/lilica/lilica_5.jpeg";
+import capaAtividades from "../assets/atividades.png";
 import { BOOK_TITLE } from "../constants";
 
 export interface ImagemGaleria {
@@ -89,6 +90,18 @@ export const livros: Livro[] = [
         height: 522,
       },
     ],
+  },
+  {
+    slug: "atividades-para-colorir-e-brincar",
+    titulo: "Atividades para Colorir e Brincar",
+    status: "publicado",
+    resumo:
+      "Atividades divertidas inspiradas nas histórias de Zeca Tatu e Lilica, para colorir e brincar em família.",
+    sinopse:
+      "Um caderno de atividades pensado para prolongar a diversão depois da leitura: desenhos para colorir, caça-palavras e brincadeiras inspiradas nos personagens de Zeca Tatu e Lilica.",
+    capa: capaAtividades,
+    capaWidth: 1086,
+    capaHeight: 1448,
   },
   {
     slug: "em-breve-1",
