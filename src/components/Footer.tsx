@@ -1,7 +1,6 @@
-import { Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
-import { CONTACT_EMAIL, NAV_ITEMS, SITE_NAME } from "../constants";
+import { NAV_ITEMS, SITE_NAME } from "../constants";
 import { SOCIAL_LINKS } from "../data/socialLinks";
 
 export function Footer() {
@@ -17,7 +16,7 @@ export function Footer() {
             alt={SITE_NAME}
             width={560}
             height={305}
-            className="h-16 w-auto shrink-0"
+            className="h-full w-auto shrink-0 object-contain"
           />
           <div>
             <span className="font-display text-xl font-bold text-brand-blue-600">
@@ -52,18 +51,6 @@ export function Footer() {
           <h3 className="font-display text-sm font-semibold tracking-wide text-ink uppercase">
             Contato
           </h3>
-          <ul className="mt-4 space-y-3 text-sm text-ink-soft">
-            <li className="flex items-center gap-2">
-              <Mail className="h-4 w-4 shrink-0 text-brand-blue-500" />
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="transition-colors hover:text-brand-coral-600"
-              >
-                {CONTACT_EMAIL}
-              </a>
-            </li>
-          </ul>
-
           <div className="mt-4 flex items-center gap-3">
             {SOCIAL_LINKS.map(({ label, href, Icon }) => (
               <a
