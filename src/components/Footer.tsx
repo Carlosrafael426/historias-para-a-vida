@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
-import { NAV_ITEMS, SITE_NAME } from "../constants";
+import { SITE_NAME } from "../constants";
 import { SOCIAL_LINKS } from "../data/socialLinks";
 
 export function Footer() {
@@ -9,14 +8,14 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-brand-blue-50/60">
       <div className="h-1.5 bg-gradient-to-r from-accent-teal via-accent-purple via-50% to-brand-coral-400" />
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-12 md:grid-cols-2">
         <div className="flex items-center gap-4">
           <img
             src={logo}
             alt={SITE_NAME}
             width={560}
             height={305}
-            className="h-28 w-auto shrink-0 object-contain"
+            className="h-20 w-auto shrink-0 object-contain"
           />
           <div>
             <span className="font-display text-xl font-bold text-brand-blue-600">
@@ -29,25 +28,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div>
-          <h3 className="font-display text-sm font-semibold tracking-wide text-ink uppercase">
-            Navegação
-          </h3>
-          <ul className="mt-4 space-y-2 text-sm">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.label}>
-                <Link
-                  to={item.to}
-                  className="text-ink-soft transition-colors hover:text-brand-coral-600"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
+        <div className="flex flex-col items-start md:items-end">
           <h3 className="font-display text-sm font-semibold tracking-wide text-ink uppercase">
             Contato
           </h3>
