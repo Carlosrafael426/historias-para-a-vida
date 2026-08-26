@@ -2,7 +2,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { Button } from "../components/Button";
 import { Reveal } from "../components/Reveal";
 import { SectionContainer } from "../components/SectionContainer";
-import { SALE_URL } from "../constants";
+import { INSTAGRAM_URL } from "../constants";
 import { livros } from "../data/livros";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
@@ -40,7 +40,7 @@ export function LivroDetalhe() {
             {livro.sinopse}
           </p>
           <Button
-            href={SALE_URL}
+            href={INSTAGRAM_URL}
             external
             variant="primary"
             className="mt-8"

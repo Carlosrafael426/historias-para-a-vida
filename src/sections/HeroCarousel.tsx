@@ -1,10 +1,12 @@
-import { Book, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { livros } from "../data/livros";
 
 const AUTOPLAY_MS = 4500;
+
+const carrosselLivros = livros.filter((livro) => Boolean(livro.capa));
 
 const slideVariants = {
   enter: (direction: number) => ({ opacity: 0, x: direction > 0 ? 28 : -28 }),
@@ -16,27 +18,27 @@ export function HeroCarousel() {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [paused, setPaused] = useState(false);
-  const livro = livros[index];
+  const livro = carrosselLivros[index];
 
   const goTo = (newIndex: number, dir: number) => {
     setDirection(dir);
     setIndex(newIndex);
   };
 
-  const next = () => goTo((index + 1) % livros.length, 1);
-  const prev = () => goTo((index - 1 + livros.length) % livros.length, -1);
+  const next = () => goTo((index + 1) % carrosselLivros.length, 1);
+  const prev = () =>
+    goTo((index - 1 + carrosselLivros.length) % carrosselLivros.length, -1);
 
   useEffect(() => {
     if (paused) return;
     const id = setInterval(() => {
-      setIndex((i) => (i + 1) % livros.length);
+      setIndex((i) => (i + 1) % carrosselLivros.length);
       setDirection(1);
     }, AUTOPLAY_MS);
     return () => clearInterval(id);
   }, [paused]);
 
-  const isPublicado = livro.status === "publicado";
-  const linkTo = isPublicado ? `/livros/${livro.slug}` : "/proximos-lancamentos";
+  const linkTo = `/livros/${livro.slug}`;
 
   return (
     <div
@@ -60,32 +62,17 @@ export function HeroCarousel() {
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
               <Link to={linkTo} className="block">
-                {isPublicado ? (
-                  <img
-                    src={livro.capa}
-                    alt={`Capa do livro ${livro.titulo}`}
-                    width={livro.capaWidth ?? 512}
-                    height={livro.capaHeight ?? 512}
-                    loading="eager"
-                    className="aspect-square w-full -rotate-2 rounded-2xl object-cover shadow-soft-lg transition-shadow duration-300 hover:shadow-soft-lg"
-                  />
-                ) : (
-                  <div className="flex aspect-square w-full -rotate-2 flex-col items-center justify-center gap-3 rounded-2xl bg-white shadow-soft-lg">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-blue-100">
-                      <Book className="h-7 w-7 text-brand-blue-600" />
-                    </span>
-                    <span className="font-display text-lg font-semibold text-ink">
-                      {livro.titulo}
-                    </span>
-                  </div>
-                )}
+                <img
+                  src={livro.capa}
+                  alt={`Capa do livro ${livro.titulo}`}
+                  width={livro.capaWidth ?? 512}
+                  height={livro.capaHeight ?? 512}
+                  loading="eager"
+                  className="aspect-square w-full -rotate-2 rounded-2xl object-cover shadow-soft-lg transition-shadow duration-300 hover:shadow-soft-lg"
+                />
               </Link>
-              <span
-                className={`absolute -top-4 -left-4 rotate-[-6deg] rounded-full px-4 py-1.5 text-xs font-bold tracking-wide text-white uppercase shadow-brand ${
-                  isPublicado ? "bg-brand-coral-600" : "bg-accent-purple"
-                }`}
-              >
-                {isPublicado ? "Lançamento" : "Em breve"}
+              <span className="absolute -top-4 -left-4 rotate-[-6deg] rounded-full bg-brand-coral-600 px-4 py-1.5 text-xs font-bold tracking-wide text-white uppercase shadow-brand">
+                Lançamento
               </span>
             </motion.div>
           </AnimatePresence>
@@ -110,7 +97,7 @@ export function HeroCarousel() {
       </div>
 
       <div className="mt-4 flex justify-center gap-1 md:justify-start">
-        {livros.map((l, i) => (
+        {carrosselLivros.map((l, i) => (
           <button
             key={l.slug}
             type="button"
@@ -131,19 +118,13 @@ export function HeroCarousel() {
       </div>
 
       <p className="mt-3 text-center text-sm text-ink-soft md:text-left">
-        {isPublicado ? (
-          <>
-            Já disponível:{" "}
-            <Link
-              to={`/livros/${livro.slug}`}
-              className="font-semibold text-brand-blue-600 underline decoration-2 underline-offset-4"
-            >
-              {livro.titulo}
-            </Link>
-          </>
-        ) : (
-          <>Em breve: novo título a caminho</>
-        )}
+        Já disponível:{" "}
+        <Link
+          to={`/livros/${livro.slug}`}
+          className="font-semibold text-brand-blue-600 underline decoration-2 underline-offset-4"
+        >
+          {livro.titulo}
+        </Link>
       </p>
     </div>
   );

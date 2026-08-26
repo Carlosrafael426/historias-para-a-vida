@@ -18,9 +18,6 @@ const SobreMim = lazy(() =>
 const Lancamentos = lazy(() =>
   import("./pages/Lancamentos").then((m) => ({ default: m.Lancamentos })),
 );
-const Atividades = lazy(() =>
-  import("./pages/Atividades").then((m) => ({ default: m.Atividades })),
-);
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -41,7 +38,6 @@ function AnimatedRoutes() {
             <Route path="/livros/:slug" element={<LivroDetalhe />} />
             <Route path="/sobre-mim" element={<SobreMim />} />
             <Route path="/proximos-lancamentos" element={<Lancamentos />} />
-            <Route path="/atividades" element={<Atividades />} />
           </Routes>
         </Suspense>
       </motion.div>

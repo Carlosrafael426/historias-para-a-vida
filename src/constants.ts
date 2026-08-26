@@ -1,4 +1,3 @@
-export const SALE_URL = "https://SUBSTITUIR-LINK-DE-VENDA.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/izabeldevecchi/";
 export const CONTACT_EMAIL = "contato@SUBSTITUIR-EMAIL.com";
 
@@ -16,6 +15,5 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", to: "/" },
   { label: "Livros", to: "/livros" },
   { label: "Sobre mim", to: "/sobre-mim" },
-  { label: "Lançamentos", to: "/proximos-lancamentos" },
-  { label: "Atividades", to: "/atividades" },
+  // { label: "Lançamentos", to: "/proximos-lancamentos" }, // Desativado temporariamente, usaremos no futuro
 ];
