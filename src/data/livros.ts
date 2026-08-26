@@ -17,6 +17,7 @@ export interface ImagemGaleria {
 export interface Livro {
   slug: string;
   titulo: string;
+  tipo?: "livro" | "atividade";
   status: "publicado" | "em-breve";
   resumo: string;
   sinopse: string;
@@ -94,6 +95,7 @@ export const livros: Livro[] = [
   {
     slug: "atividades-para-colorir-e-brincar",
     titulo: "Atividades para Colorir e Brincar",
+    tipo: "atividade",
     status: "publicado",
     resumo:
       "Atividades divertidas inspiradas nas histórias de Zeca Tatu e Lilica, para colorir e brincar em família.",

@@ -45,7 +45,7 @@ export function LivroDetalhe() {
             variant="primary"
             className="mt-8"
           >
-            Comprar o livro
+            {livro.tipo === "atividade" ? "Comprar as atividades" : "Comprar o livro"}
           </Button>
         </Reveal>
       </div>
