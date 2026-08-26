@@ -4,7 +4,7 @@ import logo from "../assets/logo.png";
 import { Blob } from "../components/Blob";
 import { Button } from "../components/Button";
 import { Sparkle } from "../components/Sparkle";
-import { SITE_TAGLINE } from "../constants";
+import { INSTAGRAM_URL, SITE_TAGLINE } from "../constants";
 import { HeroCarousel } from "./HeroCarousel";
 
 const container = {
@@ -72,6 +72,9 @@ export function Hero() {
           >
             <Button href="/livros" variant="primary">
               Conheça os livros
+            </Button>
+            <Button href={INSTAGRAM_URL} external variant="secondary">
+              Comprar livro
             </Button>
             <Link
               to="/sobre-mim"
