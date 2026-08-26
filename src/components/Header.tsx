@@ -22,7 +22,7 @@ export function Header() {
             alt={SITE_NAME}
             width={560}
             height={305}
-            className="h-9 w-auto md:h-10"
+            className="h-11 w-auto md:h-14"
           />
         </Link>
 
