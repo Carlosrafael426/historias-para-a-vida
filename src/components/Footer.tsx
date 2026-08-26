@@ -10,13 +10,13 @@ export function Footer() {
     <footer className="border-t border-line bg-brand-blue-50/60">
       <div className="h-1.5 bg-gradient-to-r from-accent-teal via-accent-purple via-50% to-brand-coral-400" />
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
-        <div className="flex gap-4">
+        <div className="flex items-center gap-4">
           <img
             src={logo}
             alt={SITE_NAME}
             width={560}
             height={305}
-            className="h-full w-auto shrink-0 object-contain"
+            className="h-28 w-auto shrink-0 object-contain"
           />
           <div>
             <span className="font-display text-xl font-bold text-brand-blue-600">
