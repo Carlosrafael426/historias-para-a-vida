@@ -28,24 +28,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start md:items-end">
-          <h3 className="font-display text-sm font-semibold tracking-wide text-ink uppercase">
-            Contato
-          </h3>
-          <div className="mt-4 flex items-center gap-3">
-            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-soft shadow-soft-sm transition-colors duration-200 hover:text-brand-coral-600"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
+        <div className="flex items-center justify-start gap-3 md:justify-end">
+          {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-soft shadow-soft-sm transition-colors duration-200 hover:text-brand-coral-600"
+            >
+              <Icon className="h-4 w-4" />
+            </a>
+          ))}
         </div>
       </div>
 
