@@ -1,5 +1,4 @@
 import { motion } from "motion/react";
-import { Link } from "react-router-dom";
 import logo from "../assets/logo.png";
 import { Blob } from "../components/Blob";
 import { Button } from "../components/Button";
@@ -76,12 +75,6 @@ export function Hero() {
             <Button href={INSTAGRAM_URL} external variant="secondary">
               Comprar livro
             </Button>
-            <Link
-              to="/sobre-mim"
-              className="text-sm font-semibold text-ink-soft underline decoration-2 underline-offset-4 transition-colors hover:text-brand-blue-600"
-            >
-              Sobre a autora
-            </Link>
           </motion.div>
         </div>
 
