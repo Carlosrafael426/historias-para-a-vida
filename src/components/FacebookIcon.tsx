@@ -4,17 +4,12 @@ interface FacebookIconProps {
 
 export function FacebookIcon({ className = "h-5 w-5" }: FacebookIconProps) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="12" fill="#1877F2" />
+      <path
+        fill="#FFFFFF"
+        d="M15.5 12.5h-2.2V20h-3v-7.5H8.7V10h1.6V8.4c0-1.9 1.1-3.4 3.4-3.4h2.2v2.6h-1.5c-.7 0-.9.4-.9 1v1.4h2.4l-.4 2.5z"
+      />
     </svg>
   );
 }

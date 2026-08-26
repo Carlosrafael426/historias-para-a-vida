@@ -36,9 +36,9 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink-soft shadow-soft-sm transition-colors duration-200 hover:text-brand-coral-600"
+              className="inline-flex items-center justify-center transition-transform duration-200 hover:scale-110"
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-[2.475rem] w-[2.475rem] rounded-xl shadow-soft-sm" />
             </a>
           ))}
         </div>
