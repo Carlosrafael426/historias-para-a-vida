@@ -8,7 +8,7 @@ import { AUTHOR_NAME } from "../constants";
 
 export function SobreAutora() {
   return (
-    <div className="bg-brand-blue-50/60">
+    <div className="overflow-hidden bg-brand-blue-50/60">
       <SectionContainer id="sobre-a-autora" className="py-20 md:py-32">
         <div className="grid gap-12 md:grid-cols-[360px_1fr] md:items-center">
           <Reveal className="relative mx-auto w-72 md:w-full">
