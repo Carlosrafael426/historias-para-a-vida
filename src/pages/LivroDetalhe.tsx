@@ -6,6 +6,11 @@ import { INSTAGRAM_URL } from "../constants";
 import { livros } from "../data/livros";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
+const precoFormatter = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+});
+
 export function LivroDetalhe() {
   const { slug } = useParams();
   const livro = livros.find(
@@ -39,6 +44,11 @@ export function LivroDetalhe() {
           <p className="mt-6 text-lg leading-relaxed text-ink-soft">
             {livro.sinopse}
           </p>
+          {typeof livro.preco === "number" && (
+            <p className="mt-6 text-2xl font-bold text-ink">
+              Por {precoFormatter.format(livro.preco)}
+            </p>
+          )}
           <Button
             href={INSTAGRAM_URL}
             external

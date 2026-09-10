@@ -19,6 +19,7 @@ export interface Livro {
   titulo: string;
   tipo?: "livro" | "atividade";
   status: "publicado" | "em-breve";
+  preco?: number;
   resumo: string;
   sinopse: string;
   capa?: string;
@@ -32,6 +33,7 @@ export const livros: Livro[] = [
     slug: "zeca-tatu-e-sua-roupa-nova",
     titulo: BOOK_TITLE,
     status: "publicado",
+    preco: 45,
     resumo:
       "Uma aventura doce sobre crescer, se aceitar e encontrar conforto em quem a gente ama.",
     sinopse:
@@ -64,6 +66,7 @@ export const livros: Livro[] = [
     slug: "lilica-aprende-a-se-amar",
     titulo: "Lilica Aprende a se Amar",
     status: "publicado",
+    preco: 50,
     resumo:
       "Uma história doce sobre aceitação, amizade e o poder de aprender a se amar.",
     sinopse:
@@ -97,6 +100,7 @@ export const livros: Livro[] = [
     titulo: "Atividades para Colorir e Brincar",
     tipo: "atividade",
     status: "publicado",
+    preco: 5,
     resumo:
       "Atividades divertidas inspiradas nas histórias de Zeca Tatu e Lilica, para colorir e brincar em família.",
     sinopse:
