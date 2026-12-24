@@ -45,7 +45,20 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line px-6 py-5 text-center text-xs text-ink-soft">
-        © {year} {SITE_NAME}. Todos os direitos reservados.
+        <p>
+          © {year} {SITE_NAME}. Todos os direitos reservados.
+        </p>
+        <p className="mt-1.5">
+          Site feito por{" "}
+          <a
+            href="https://lifesolutionstech.com.br"
+            target="_blank"
+            rel="noopener"
+            className="font-semibold text-brand-blue-600 underline-offset-2 hover:underline"
+          >
+            LifeSolutions
+          </a>
+        </p>
       </div>
     </footer>
   );
