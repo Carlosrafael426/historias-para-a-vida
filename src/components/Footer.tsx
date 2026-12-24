@@ -44,21 +44,23 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-line px-6 py-5 text-center text-xs text-ink-soft">
-        <p>
-          © {year} {SITE_NAME}. Todos os direitos reservados.
-        </p>
-        <p className="mt-1.5">
-          Site feito por{" "}
-          <a
-            href="https://lifesolutionstech.com.br"
-            target="_blank"
-            rel="noopener"
-            className="font-semibold text-brand-blue-600 underline-offset-2 hover:underline"
-          >
-            LifeSolutions
-          </a>
-        </p>
+      <div className="border-t border-line text-xs text-ink-soft">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-1.5 px-6 py-5 text-center md:flex-row md:justify-between md:gap-6 md:text-left">
+          <p>
+            © {year} {SITE_NAME}. Todos os direitos reservados.
+          </p>
+          <p className="shrink-0 md:text-right">
+            Desenvolvido por{" "}
+            <a
+              href="https://lifesolutionstech.com.br"
+              target="_blank"
+              rel="noopener"
+              className="font-semibold text-brand-blue-600 underline-offset-2 hover:underline"
+            >
+              LifeSolutions
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
